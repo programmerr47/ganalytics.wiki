@@ -25,7 +25,7 @@ It has two parameters:
 
 **Note: ** @HasPrefix without name will use name of interface (in lower case) as prefix.
 
-##@NoPrefix
+## @NoPrefix
 In case when `@HasPrefix` used on interface for some methods you don't want to use prefix. In this case @NoPrefix can help. For example:
 
 ```kotlin
