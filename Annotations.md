@@ -1,7 +1,13 @@
 Welcome to a wiki page. Ganalytics is a library to simplify your work with analytics in app. Here you can find list of all currently supported annotations with their descriptions:
 
+## @Category
+When we have too long named interface or category name must be named completely different from interface name (for example, they have different naming conventions), then `@Category` annotation comes to help use. Currently, it's very simple. When you want to specify a name of `@Category` for all actions, you need to mark you category-interface with this annotation and pass the desired name to it. **Scope:** interface.
+
+## @Action
+When we have too long named method in interface or action name must be named completely different from method name (for example, they have different naming conventions), then `@Action` annotation comes to help use. Currently, it's very simple. When you want to specify a name of `@Action` for concrete method, you need to mark you action-method with this annotation and pass the desired name to it. **Scope:** method.
+
 ## @HasPrefix
-Annotation used when you want to add prefixes for your action in an interface. **Scope:** method, interface. When this annotation used on *method* then prefix applies only to it. When `@HasPrefix` used on interface, then settings of this annotation applies to all methods of interface (*expect methods that already have such annotation*).
+Annotation used when you want to add prefixes for your action in an interface. **Scope:** method, interface. When this annotation used on *method* then prefix applies only to it. When `@HasPrefix` used on an interface, then settings of this annotation applies to all methods of interface (*expect methods that already have such annotation*).
 
 It has two parameters:
 
