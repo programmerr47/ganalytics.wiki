@@ -1,3 +1,3 @@
-Basic usage
-Annotations
-Global settings
+- Basic usage
+- Annotations
+- Global settings
