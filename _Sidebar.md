@@ -1,3 +1,0 @@
-- Basic usage
-- Annotations
-- Global settings
