@@ -45,3 +45,18 @@ interface SomeCategory {
 will produce two events:
 1. `category = "somecategory"` and `action = "somecategoryaction1"`
 2. `category = "somecategory"` and `action = "action2"`
+
+## @Label
+For determining whether an output Event should include *label* or *value* (besides *category* and *action*), the `@Label` annotation and set of rules must be used:
+1. A method of analytics interface must has a zero, one or two parameters. If there are more than two parameters, then an appropriated error will be shown.
+2. If method has **zero** arguments, then output Event will have `label = ""` and `value = 0`
+3. If method has **one** argument, then it automatically be a *label*
+4. If method has **two** arguments, but none of them is `Number`, then appropriated error will be thrown (since *value* must be a `Number` and there is not numbers in parameter list of method, then *value* can not be retrieved)
+5. If method has **two** arguments, and one of them is `Number` without `@Label` annotation, then this argument will be automatically handled as *value* and remain one will be handled as *label* (whether it has `@Label` annotation or not)
+6. If method has **two** arguments, and both of them are `Number` without `@Label` annotation, then first one will be a *label* and second one will be a *value*
+
+Also custom `LabelConverter` can be specified. **Note** that it must be an *kotlin object* or have empty constructor. Otherwise `UndeclaredThrowableException` will be thrown. If `LabelConverter` or `@Label` annotation are not specified for argument, then simple `toString()` will be invoked. 
+
+Also there is more specific interface `TypedLabelConverter`, for LabelConverter that handled for some specific type of arguments. These small rules are applied to it:
+1. If an argument has same type or it is subtype of type specified in `TypedLabelConverter`, then everything is good.
+2. If an argument has different type than in `TypedLabelConverter`, then `ClassCastException` will be thrown.
