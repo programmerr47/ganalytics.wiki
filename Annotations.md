@@ -29,7 +29,7 @@ It has two parameters:
    ```
    will produce `category = "somecategory"` and `action = "cat-someaction"`
 
-**Note: ** @HasPrefix without name will use name of interface (in lower case) as prefix.
+**Note:** @HasPrefix without name will use name of interface (in lower case) as prefix.
 
 ## @NoPrefix
 In case when `@HasPrefix` used on interface for some methods you don't want to use prefix. In this case @NoPrefix can help. For example:
