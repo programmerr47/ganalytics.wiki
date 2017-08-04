@@ -62,7 +62,7 @@ Also there is more specific interface `TypedLabelConverter`, for LabelConverter 
 2. If an argument has different type than in `TypedLabelConverter`, then `ClassCastException` will be thrown.
 
 ## @Convention
-By default all class names and method names are converted to [lower case] according *category* and *action*. For example, `SimpleAnalyticsInterface` class name will converted to `simpleanalyticsinterface` category. To give some control over that process, the `@Convention` annotation is introduced. Currently only predefined naming conventions are available for that annotation: 
+By default all class names and method names are converted to [lower case](https://en.wikipedia.org/wiki/Letter_case) according *category* and *action*. For example, `SimpleAnalyticsInterface` class name will converted to `simpleanalyticsinterface` category. To give some control over that process, the `@Convention` annotation is introduced. Currently only predefined naming conventions are available for that annotation: 
 1. `UPPER_SNAKE_CASE`: SimpleAnalyticsInterface -> Simple_analytics_interface
 2. `LOWER_SNAKE_CASE`: SimpleAnalyticsInterface -> simple_analytics_interface
 3. `UPPER_CAMEL_CASE`: SimpleAnalyticsInterface -> SimpleAnalyticsInterface
@@ -70,5 +70,3 @@ By default all class names and method names are converted to [lower case] accord
 5. `LOWER_CASE`: SimpleAnalyticsInterface -> simpleanalyticsinterface
 
 Also, global convention may be specified in global settings. Any custom convention may be defined here.
-
-(https://en.wikipedia.org/wiki/Letter_case)
