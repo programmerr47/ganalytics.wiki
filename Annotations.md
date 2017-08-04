@@ -60,3 +60,15 @@ Also custom `LabelConverter` can be specified. **Note** that it must be an *kotl
 Also there is more specific interface `TypedLabelConverter`, for LabelConverter that handled for some specific type of arguments. These small rules are applied to it:
 1. If an argument has same type or it is subtype of type specified in `TypedLabelConverter`, then everything is good.
 2. If an argument has different type than in `TypedLabelConverter`, then `ClassCastException` will be thrown.
+
+## @Convention
+By default all class names and method names are converted to [lower case] according *category* and *action*. For example, `SimpleAnalyticsInterface` class name will converted to `simpleanalyticsinterface` category. To give some control over that process, the `@Convention` annotation is introduced. Currently only predefined naming conventions are available for that annotation: 
+1. `UPPER_SNAKE_CASE`: SimpleAnalyticsInterface -> Simple_analytics_interface
+2. `LOWER_SNAKE_CASE`: SimpleAnalyticsInterface -> simple_analytics_interface
+3. `UPPER_CAMEL_CASE`: SimpleAnalyticsInterface -> SimpleAnalyticsInterface
+4. `LOWER_CAMEL_CASE`: SimpleAnalyticsInterface -> simpleAnalyticsInterface
+5. `LOWER_CASE`: SimpleAnalyticsInterface -> simpleanalyticsinterface
+
+Also, global convention may be specified in global settings. Any custom convention may be defined here.
+
+(https://en.wikipedia.org/wiki/Letter_case)
