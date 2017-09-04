@@ -57,4 +57,11 @@ interface SampleGroupInterface {
     val category2: CategoryInterface2 
 }
 ```
-So the invocation will be look like, _for example_, `groupInterface.category1.action()` **instead of** `groupInterface.category1().action()`.
+So the invocation will be look like, _for example_, 
+```kotlin
+groupInterface.category1.action()
+``` 
+**instead of** 
+```kotlin
+groupInterface.category1().action()
+```
