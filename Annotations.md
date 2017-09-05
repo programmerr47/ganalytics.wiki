@@ -32,7 +32,7 @@ It has two parameters:
 **Note:** @HasPrefix without name will use name of interface (in lower case) as prefix.
 
 ## @NoPrefix
-In case when `@HasPrefix` used on interface for some methods you don't want to use prefix. In this case `@NoPrefix` can help. For example:
+In case when `@HasPrefix` used on interface (or method/property in [Group Interface](https://github.com/programmerr47/ganalytics/wiki/Interfaces#group-interfaces)) for some methods you don't want to use prefix. In this case `@NoPrefix` can help. For example:
 
 ```kotlin
 @HasPrefix
@@ -51,7 +51,23 @@ will produce two events:
 ## @HasPostfix
 
 
-## @NoPostfix
+## @NoPostfix 
+#### (_since 1.1_)
+In case when `@HasPostfix` used on interface (or method/property in [Group Interface](https://github.com/programmerr47/ganalytics/wiki/Interfaces#group-interfaces)) for some methods you don't want to use postfix. In this case `@NoPostfix` can help. For example:
+
+```kotlin
+@HasPostfix("postfix")
+interface AnalyticsCategory {
+   fun action()
+   @NoPostfix fun otherAction()
+}
+```
+
+will produce two events:
+1. `category = "category"` and `action = "actionpostfix"`
+2. `category = "category"` and `action = "otheraction"`
+
+**Scope:** method, interface, property
 
 ## @Label
 For determining whether an output Event should include *label* or *value* (besides *category* and *action*), the `@Label` annotation and set of rules must be used:
