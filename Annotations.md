@@ -1,13 +1,13 @@
 Welcome to a wiki page. Ganalytics is a library to simplify your work with analytics in app. Here you can find list of all currently supported annotations with their descriptions:
 
 ## @Category
-When we have too long named interface or category name must be named completely different from interface name (for example, they have different naming conventions), then `@Category` annotation comes to help use. Currently, it's very simple. When you want to specify a name of `@Category` for all actions, you need to mark you category-interface with this annotation and pass the desired name to it. **Scope:** interface.
+When we have too long named interface or category name must be named completely different from interface name (for example, they have different naming conventions), then `@Category` annotation comes to help use. Currently, it's very simple. When you want to specify a name of `@Category` for all actions, you need to mark you category-interface with this annotation and pass the desired name to it. **Scope:** interface, method, property(_since 1.1_).
 
 ## @Action
 When we have too long named method in interface or action name must be named completely different from method name (for example, they have different naming conventions), then `@Action` annotation comes to help use. Currently, it's very simple. When you want to specify a name of `@Action` for concrete method, you need to mark you action-method with this annotation and pass the desired name to it. **Scope:** method.
 
 ## @HasPrefix
-Annotation used when you want to add prefixes for your action in an interface. **Scope:** method, interface. When this annotation used on *method* then prefix applies only to it. When `@HasPrefix` used on an interface, then settings of this annotation applies to all methods of interface (*expect methods that already have such annotation*).
+Annotation used when you want to add prefixes for your action in an interface. **Scope:** method, interface, property(_since 1.1_). When this annotation used on *method* then prefix applies only to it. When `@HasPrefix` used on an interface, then settings of this annotation applies to all methods of interface (*expect methods that already have such annotation*).
 
 It has two parameters:
 
@@ -32,7 +32,7 @@ It has two parameters:
 **Note:** @HasPrefix without name will use name of interface (in lower case) as prefix.
 
 ## @NoPrefix
-In case when `@HasPrefix` used on interface for some methods you don't want to use prefix. In this case @NoPrefix can help. For example:
+In case when `@HasPrefix` used on interface for some methods you don't want to use prefix. In this case `@NoPrefix` can help. For example:
 
 ```kotlin
 @HasPrefix
@@ -45,6 +45,13 @@ interface SomeCategory {
 will produce two events:
 1. `category = "somecategory"` and `action = "somecategoryaction1"`
 2. `category = "somecategory"` and `action = "action2"`
+
+**Scope:** method, interface, property(_since 1.1_)
+
+## @HasPostfix
+
+
+## @NoPostfix
 
 ## @Label
 For determining whether an output Event should include *label* or *value* (besides *category* and *action*), the `@Label` annotation and set of rules must be used:
@@ -62,7 +69,7 @@ Also there is more specific interface `TypedLabelConverter`, for LabelConverter 
 2. If an argument has different type than in `TypedLabelConverter`, then `ClassCastException` will be thrown.
 
 ## @Convention
-By default all class names and method names are converted to [lower case](https://en.wikipedia.org/wiki/Letter_case) according *category* and *action*. For example, `SimpleAnalyticsInterface` class name will converted to `simpleanalyticsinterface` category. To give some control over that process, the `@Convention` annotation is introduced. Currently only predefined naming conventions are available for that annotation: 
+By default all class names and method names are converted to [lower case](https://en.wikipedia.org/wiki/Letter_case) according *category* and *action*. For example, `SimpleAnalyticsInterface` class name will converted to `simpleanalyticsinterface` category. To give some control over that process, the `@Convention` annotation is introduced. **Scope**: interface, method, property(_since 1.1_) Currently only predefined naming conventions are available for that annotation: 
 1. `UPPER_SNAKE_CASE`: SimpleAnalyticsInterface -> Simple_analytics_interface
 2. `LOWER_SNAKE_CASE`: SimpleAnalyticsInterface -> simple_analytics_interface
 3. `UPPER_CAMEL_CASE`: SimpleAnalyticsInterface -> SimpleAnalyticsInterface
