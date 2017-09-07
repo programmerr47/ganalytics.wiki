@@ -7,11 +7,11 @@ When we have too long named interface or category name must be named completely 
 When we have too long named method in interface or action name must be named completely different from method name (for example, they have different naming conventions), then `@Action` annotation comes to help use. Currently, it's very simple. When you want to specify a name of `@Action` for concrete method, you need to mark you action-method with this annotation and pass the desired name to it. **Scope:** method.
 
 ## @HasPrefix
-Annotation used when you want to add prefixes for your action in an interface. **Scope:** method, interface, property(_since 1.1_). When this annotation used on *method* then prefix applies only to it. When `@HasPrefix` used on an interface, then settings of this annotation applies to all methods of interface (*expect methods that already have such annotation*).
+Annotation used when you want to add prefixes for your action in an interface. **Scope:** method, interface, property(_since 1.1_). When this annotation used on *method* then prefix applies only to it. When `@HasPrefix` used on an interface, then settings of this annotation applies to all methods of interface (*expect methods that already have such annotation or methods with annotation `@NoPrefix`*).
 
 It has two parameters:
 
-1. `name` - exactly title of prefix for using. For example:
+1. `name` - exactly title of prefix for using. _It is **not** required field_. If it will not be specified, then the name of the category will be applied. For example:
 
    ```kotlin
    interface SomeCategory {
@@ -19,6 +19,15 @@ It has two parameters:
    }
    ``` 
    will produce `category = "somecategory"` and `action = "catsomeaction"`
+
+   And
+
+   ```kotlin
+   interface SomeCategory {
+      @HasPrefix fun someAction()
+   }
+   ``` 
+   will produce `category = "somecategory"` and `action = "somecategorysomeaction"`
 
 2. `splitter` - you can specify delimiter between prefix and action. For example:
 
@@ -29,7 +38,7 @@ It has two parameters:
    ```
    will produce `category = "somecategory"` and `action = "cat-someaction"`
 
-**Note:** @HasPrefix without name will use name of interface (in lower case) as prefix.
+**Note:** @HasPrefix without name will use name of category as prefix.
 
 ## @NoPrefix
 In case when `@HasPrefix` used on interface (or method/property in [Group Interface](https://github.com/programmerr47/ganalytics/wiki/Interfaces#group-interfaces)) for some methods you don't want to use prefix. In this case `@NoPrefix` can help. For example:
@@ -49,7 +58,39 @@ will produce two events:
 **Scope:** method, interface, property(_since 1.1_)
 
 ## @HasPostfix
+#### (_since 1.1_)
+Annotation used when you want to add postfixes for your action in an interface. **Scope:** method, interface, property. When this annotation used on *method* then postfix applies only to it. When `@HasPostfix` used on an interface, then settings of this annotation applies to all methods of interface (*expect methods that already have such annotation or methods with annotation `@NoPostfix`*).
 
+It has two parameters:
+
+1. `name` - exactly title of postfix for using. _It is required field_. For example:
+
+   ```kotlin
+   interface SomeCategory {
+      @HasPostfix("cat") fun someAction()
+   }
+   ``` 
+   will produce `category = "somecategory"` and `action = "someactioncat"`
+   
+   But
+
+   ```kotlin
+   interface SomeCategory {
+      @HasPostfix fun someAction()
+   }
+   ``` 
+   will not compile
+
+2. `splitter` - you can specify delimiter between action and postfix. For example:
+
+   ```kotlin
+   interface SomeCategory {
+      @HasPrefix("cat", splitter = "-") fun someAction()
+   }
+   ```
+   will produce `category = "somecategory"` and `action = "someaction-cat"`
+
+**Note:** `@HasPostfix` (unlike `@HasPrefix`) will not use category as postfix when `name` is not specified (since it is required field).
 
 ## @NoPostfix 
 #### (_since 1.1_)
