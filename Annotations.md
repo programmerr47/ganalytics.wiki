@@ -125,6 +125,8 @@ Also there is more specific interface `TypedLabelConverter`, for LabelConverter 
 1. If an argument has same type or it is subtype of type specified in `TypedLabelConverter`, then everything is good.
 2. If an argument has different type than in `TypedLabelConverter`, then `ClassCastException` will be thrown.
 
+## @LabelFun
+
 ## @Convention
 By default all class names and method names are converted to [lower case](https://en.wikipedia.org/wiki/Letter_case) according *category* and *action*. For example, `SimpleAnalyticsInterface` class name will converted to `simpleanalyticsinterface` category. To give some control over that process, the `@Convention` annotation is introduced. **Scope**: interface, method, property(_since 1.1_) Currently only predefined naming conventions are available for that annotation: 
 1. `UPPER_SNAKE_CASE`: SimpleAnalyticsInterface -> Simple_analytics_interface
